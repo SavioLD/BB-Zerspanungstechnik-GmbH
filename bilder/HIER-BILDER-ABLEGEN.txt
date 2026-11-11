@@ -1,0 +1,13 @@
+Bildmaterial fuer die Creatives (Schritt 2) bitte in diesen Ordner hochladen.
+
+Ideal:
+- Logo in hoher Aufloesung (SVG, PDF oder PNG ab ca. 1000 px Breite),
+  wenn vorhanden zusaetzlich eine Variante fuer dunkle Hintergruende
+- Fotos aus der Fertigung: Langdrehautomaten (Citizen / Star), Mitarbeiter
+  an der Maschine, Messen/Pruefen, Teile im Detail, Team, Gebaeude
+- Am besten Originaldateien in voller Aufloesung (nicht aus WhatsApp o. Ae.)
+
+Bereits vorhanden (fuer die Karriereseite):
+- bbz-logo.jpg      Original-Logo von bbz-technik.de (nur 162 x 95 px)
+- hero.jpg          Maschinenhalle, von bbz-technik.de (Uebergangsloesung)
+- hero-mobile.jpg   Hochformat-Ausschnitt desselben Fotos
