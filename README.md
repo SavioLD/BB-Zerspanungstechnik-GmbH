@@ -21,8 +21,33 @@ kein Link auf andere Vakanzen (auch nicht auf `bbz-technik.de/jobs`).
 
 ## Sektionen (wie ALWA)
 
-Topbar · Sticky-CTA (mobil) · Hero · Trust-Band · Die Stelle · Warum BBZ
-(Benefits) · Ablauf · Mid-CTA · Bewerbungsformular · FAQ · Footer
+Topbar · Sticky-CTA (mobil) · Hero · Trust-Band · Die Stelle · Warum BBZ ·
+Ablauf · Mid-CTA · Bewerbungsformular · FAQ · Footer
+
+**Benefits** stehen im Trust-Band direkt unter dem Hero (alle fünf), in der
+Stellenkarte („Das bieten wir dir") und in der FAQ. „Warum BBZ" zeigt
+Fakten zur Fertigung und eine Fotogalerie.
+
+Es gibt bewusst **keine Einblend-Animation** für Inhalte. Die aus der
+Vorlage übernommene Variante hielt Stellenkarte und Benefits unsichtbar, bis
+man hinscrollte – in Vorschauen, Ganzseiten-Screenshots und In-App-Browsern
+blieben die Flächen leer.
+
+## Inhalte – nur Belegtes
+
+Auf der Seite steht nur, was aus dem Auftrag oder von bbz-technik.de stammt:
+
+| Inhalt | Quelle |
+|--------|--------|
+| Stelle, Aufgaben, K.-o.-Kriterium, Benefits | Auftrag |
+| Citizen & Star, CNC-Lang-/Kurzdrehautomaten, ø 3–38 mm, Teilelängen bis 800 mm, Losgrößen 10–500.000, Werkstoffe, 2 Roboter-Arme (Mobile Cobot Station), 2 Laserbeschrifter | bbz-technik.de/fertigung |
+| „CNC-Maschinenpark der neuesten Generation", hochpräzise Dreh- und Frästeile | bbz-technik.de/ueber-uns |
+| ISO 9001 und ISO 14001 (Zertifikate gültig bis 10.04.2027) | bbz-technik.de/qualitaet-und-service |
+| Bildunterschrift „Geschäftsführer Bernd Braun" | steht auf der Startseite direkt unter diesem Foto |
+| Adresse, Telefon, E-Mail | Impressum/Kontakt |
+
+Nicht übernommen, weil nicht belegt: Arbeitszeitmodell (Vollzeit/Schicht),
+Befristung, Gehalt, Reaktionszeiten.
 
 ## CI
 
@@ -168,19 +193,34 @@ geht einmalig ein einfacher Request ohne Preflight raus (wie bei ALWA).
 | `bilder/bbz-logo.jpg` | Topbar, Hero, Footer, Favicon | Original-Logo von bbz-technik.de, unverändert (162 × 95 px) |
 | `bilder/hero.jpg` | Hero Desktop (2400 px breit) | Foto Maschinenhalle von bbz-technik.de |
 | `bilder/hero-mobile.jpg` | Hero mobil (Hochformat-Ausschnitt) | dasselbe Foto |
+| `bilder/stelle-langdreher.jpg` | Foto neben „Die Stelle" | bbz-technik.de (Mitarbeiter mit Drehteilen) |
+| `bilder/einblick-citizen.jpg` | Galerie, großes Bild | bbz-technik.de (Geschäftsführer Bernd Braun am Citizen L20) |
+| `bilder/einblick-pruefen.jpg` | Galerie | bbz-technik.de (Sichtprüfung mit der Lupe) |
+| `bilder/einblick-cobot.jpg` | Galerie | bbz-technik.de (Roboter-Arm) |
+| `bilder/einblick-team.jpg` | Galerie | bbz-technik.de (Mitarbeiter im BBZ-Shirt) |
+| `bilder/einblick-drehteile.jpg` | Galerie | bbz-technik.de (Drehteile) |
+
+Alle Fotos laden lazy und haben feste Abmessungen – beim Nachladen
+verschiebt sich nichts, auch nicht das Formular weiter unten. Gebäudefotos
+sind bewusst nicht dabei: Es ist nicht klar, welches Werk (Königsbach oder
+Jockgrim) sie zeigen.
 
 Das Logo auf der Website liegt nur in 162 × 95 px vor. Für Topbar und Footer
 reicht das. Für die Creatives und die Facebook-Bilder (Schritt 2) wird eine
 größere Datei gebraucht (SVG, PDF oder PNG ab ca. 1000 px Breite).
 
-Die Hero-Fotos sind eine Übergangslösung aus dem Website-Material. Sobald das
-eigene Bildmaterial im Repo liegt, kann der Hero darauf umgestellt werden
-(`bilder/hero.jpg` und `bilder/hero-mobile.jpg` ersetzen).
+Die Fotos sind eine Übergangslösung aus dem Website-Material. Sobald das
+eigene Bildmaterial im Repo liegt, können sie getauscht werden (Dateien mit
+gleichem Namen ersetzen).
 
 ## Noch zu prüfen
 
-- **„Vollzeit"** (Tag in der Stellenkarte, `employmentType` in den
-  Structured Data) ist angenommen – bitte bestätigen.
+- **Einsatzort:** Die Seite nennt Königsbach-Stein (Breitwiese 3). BBZ hat
+  laut Website auch ein Werk in Jockgrim – bitte bestätigen, dass die Stelle
+  in Königsbach-Stein ist.
+- **„Wir melden uns persönlich"** (Hero, Ablauf, Formular) ist der
+  Standard-Ablauf aus der ALWA-Vorlage – setzt voraus, dass jemand die Leads
+  aus der Lead Table anruft oder anschreibt.
 - Das Analytics-Snippet am Seitenende ist wie bei ALWA übernommen, mit
   `data-website-id="bbz_zerspanungstechnik"` – ID ggf. anpassen.
 - Links zu Impressum und Datenschutz zeigen auf `bbz-technik.de/impressum`
