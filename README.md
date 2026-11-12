@@ -45,6 +45,7 @@ Auf der Seite steht nur, was aus dem Auftrag oder von bbz-technik.de stammt:
 | ISO 9001 und ISO 14001 (Zertifikate gültig bis 10.04.2027) | bbz-technik.de/qualitaet-und-service |
 | Bildunterschrift „Geschäftsführer Bernd Braun" | steht auf der Startseite direkt unter diesem Foto |
 | Adresse, Telefon, E-Mail | Impressum/Kontakt |
+| Einsatzort Königsbach-Stein (nicht Werk Jockgrim) | vom Auftraggeber bestätigt |
 
 Nicht übernommen, weil nicht belegt: Arbeitszeitmodell (Vollzeit/Schicht),
 Befristung, Gehalt, Reaktionszeiten.
@@ -215,9 +216,6 @@ gleichem Namen ersetzen).
 
 ## Noch zu prüfen
 
-- **Einsatzort:** Die Seite nennt Königsbach-Stein (Breitwiese 3). BBZ hat
-  laut Website auch ein Werk in Jockgrim – bitte bestätigen, dass die Stelle
-  in Königsbach-Stein ist.
 - **„Wir melden uns persönlich"** (Hero, Ablauf, Formular) ist der
   Standard-Ablauf aus der ALWA-Vorlage – setzt voraus, dass jemand die Leads
   aus der Lead Table anruft oder anschreibt.
