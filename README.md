@@ -232,30 +232,29 @@ Alles in `creatives/`. Gerendert wird mit einem Befehl:
 node creatives/build.cjs
 ```
 
-Das Skript baut jedes Motiv aus HTML/CSS im CI der Karriereseite (gleiche
-Farben, Tilt Warp + Mulish liegen als woff2 in `creatives/fonts/`) und
-rendert es mit Chromium. Es bricht ab, wenn Text über den Rand läuft, sich
-Elemente überlappen oder im 9:16-Format Inhalt in den Story-Sicherheitszonen
-liegt.
+Zwei Designs, jedes in allen drei Anzeigenformaten:
 
-Jedes Motiv stellt **Stelle und Benefits sofort in den Fokus**: Aufhänger →
-„Zerspanungsmechaniker" groß → „Automatendrehtechnik (m/w/d)" → „30 Tage
-Urlaub" als große Kachel → Urlaubs-/Weihnachtsgeld, JobRad, betriebliche
-Altersvorsorge, kostenlose Getränke als Kacheln → Voraussetzung (Erfahrung an
-CNC-Langdrehautomaten, filtert auf Qualität) → „Jetzt bewerben". Die Motive
-unterscheiden sich durch Foto und Aufhänger:
+| Datei | Format | Größe |
+|-------|--------|-------|
+| `bbz-vollbild-post-4x5.png` / `bbz-jobkarte-post-4x5.png` | Post (Feed) 4:5 | 1080 × 1350 |
+| `bbz-vollbild-story-9x16.png` / `bbz-jobkarte-story-9x16.png` | Story/Reels 9:16 | 1080 × 1920 |
+| `bbz-vollbild-quer-1-91.png` / `bbz-jobkarte-quer-1-91.png` | Querformat 1,91:1 | 2400 × 1256 (doppelte Auflösung von 1200 × 628) |
 
-| Motiv | Aufhänger | Foto (bbz-technik.de) |
-|-------|-----------|-----------------------|
-| `wir-suchen-dich` | „Wir suchen dich!" | Mitarbeiter mit Drehteilen |
-| `citizen-star` | „Citizen. Star. Dein Revier?" | Fertigungshalle mit Langdrehern |
-| `langdreh-profis` | „Nur für Langdreh-Profis" | Sichtprüfung mit der Lupe |
+- **vollbild:** Mitarbeiter-Foto vollflächig, „Langdreh-Profi gesucht!",
+  Stelle im weißen Balken, Benefits als Sticker (Stern „30 Tage Urlaub"),
+  Button „Jetzt in 60 Sek. bewerben"
+- **jobkarte:** Foto + weiße Job-Karte mit Stelle, Benefit-Liste,
+  Voraussetzung und blauem Button, Stern „30 Tage Urlaub" und Sticker
+  „Wir stellen ein!" über der Kartenkante
 
-Formate: `4x5` (1080 × 1350) und `9x16` (1080 × 1920, oben 270 px und unten
-380 px frei von Inhalten – dort liegt nur eine Hallen-Textur).
+Blickfänge im CI: Blau/Navy/Grau, dazu ein kräftigeres Blau `#1a62d6` für
+Sticker und Buttons.
 
-- Logo `bilder/bbz-logo.jpg` unverändert und nur in Originalgröße (kein
-  Hochskalieren, kein Nachbau, kein Einfärben)
+Das Skript bricht ab, wenn Inhalt über den Rand läuft, im Story-Format in den
+Sicherheitszonen liegt (oben 270 px, unten 380 px – dort nur Foto/Textur)
+oder der Stern Text verdeckt.
+
+- Logo `bilder/bbz-logo.jpg` unverändert und nie hochskaliert
 - Fotos: Originale von bbz-technik.de in `bilder/website/` (Übergangslösung,
   bis eigenes Bildmaterial vorliegt)
 - Alle Aussagen aus dem Auftrag oder von bbz-technik.de
