@@ -1,11 +1,14 @@
-# Werbetexte Meta Ads – BBZ Zerspanungsmechaniker Automatendrehtechnik (m/w/d)
+# Werbetexte Meta Ads – Zerspanungsmechaniker Automatendrehtechnik (m/w/d)
+
+**Absender: Fachkräftekompass – anonym.** Kein Firmenname, keine Ortsangabe
+genauer als „Raum Pforzheim", keine Fertigungsdetails, über die man das
+Unternehmen finden könnte.
 
 Drei Varianten mit unterschiedlichem Ansatz. Jede ist mit jedem Creative
-kombinierbar – keine Bezüge auf Bildinhalte. Alle Angaben stammen aus dem
-Auftrag oder von bbz-technik.de. Das K.-o.-Kriterium (Erfahrung an
-CNC-Langdrehautomaten) steht in jeder Variante, damit vorab gefiltert wird.
+kombinierbar – keine Bezüge auf Bildinhalte. Alle Angaben zur Stelle stammen
+aus dem Auftrag. Das K.-o.-Kriterium (Erfahrung an CNC-Langdrehautomaten)
+steht in jeder Variante, damit vorab gefiltert wird.
 
-Ziel-URL: https://saviold.github.io/BB-Zerspanungstechnik-GmbH/
 Call-to-Action-Button in Meta: „Jetzt bewerben"
 
 | Variante | Ansatz |
@@ -17,11 +20,12 @@ Call-to-Action-Button in Meta: „Jetzt bewerben"
 ```
 VARIANTE 1
 Primärtext:
+🚨 Langdreh-Profi gesucht – Raum Pforzheim!
+
 30 Tage Urlaub. Urlaubs- und Weihnachtsgeld. JobRad. 💪
+Dazu betriebliche Altersvorsorge und kostenlose Getränke.
 
-Das gibt's bei BB Zerspanungstechnik in Königsbach-Stein – plus betriebliche Altersvorsorge und kostenlose Getränke.
-
-Wir suchen dich als Zerspanungsmechaniker Automatendrehtechnik (m/w/d):
+Für ein Unternehmen im Raum Pforzheim suchen wir dich als Zerspanungsmechaniker Automatendrehtechnik (m/w/d):
 ✅ Programmieren, Einrichten und Bedienen von CNC-Langdrehautomaten (Citizen & Star)
 ✅ Qualitätssicherung
 ✅ Dokumentation
@@ -38,11 +42,14 @@ VARIANTE 2
 Primärtext:
 Citizen. Star. Langdreher. Dein Ding? 🔧
 
-Du programmierst, richtest ein und bedienst CNC-Langdrehautomaten? Dann suchen wir dich als Zerspanungsmechaniker Automatendrehtechnik (m/w/d) in Königsbach-Stein.
+Du programmierst, richtest ein und bedienst CNC-Langdrehautomaten? Dann haben wir den passenden Job für dich: Zerspanungsmechaniker Automatendrehtechnik (m/w/d) bei einem Unternehmen im Raum Pforzheim.
 
-Bei BBZ entstehen hochpräzise Drehteile von ø 3 bis 38 mm – aus Stahl, Edelstahl, Messing, Titan oder Kunststoffen wie POM und PEEK. Auf Maschinen der neuesten Generation.
-
-Dafür bekommst du: 30 Tage Urlaub, Urlaubs- und Weihnachtsgeld, JobRad, betriebliche Altersvorsorge und kostenlose Getränke.
+Dafür bekommst du:
+✅ 30 Tage Urlaub
+✅ Urlaubs- und Weihnachtsgeld
+✅ JobRad
+✅ Betriebliche Altersvorsorge
+✅ Kostenlose Getränke
 
 👉 4 kurze Fragen, deine Kontaktdaten – fertig. Kein Lebenslauf nötig.
 Überschrift:
@@ -54,20 +61,20 @@ VARIANTE 3
 Primärtext:
 Du kennst Langdreher in- und auswendig – aber bei Urlaub und Extras ist eher Ebbe? 🤔
 
-Bei BB Zerspanungstechnik in Königsbach-Stein bekommst du:
+Das geht besser. Für ein Unternehmen im Raum Pforzheim suchen wir Zerspanungsmechaniker Automatendrehtechnik (m/w/d) – mit:
 ✅ 30 Tage Urlaub
 ✅ Urlaubs- und Weihnachtsgeld
 ✅ JobRad
 ✅ Betriebliche Altersvorsorge
 ✅ Kostenlose Getränke
 
-Dein Job: Programmieren, Einrichten und Bedienen unserer CNC-Langdrehautomaten von Citizen und Star – plus Qualitätssicherung und Dokumentation.
+Dein Job: Programmieren, Einrichten und Bedienen von CNC-Langdrehautomaten (Citizen & Star) – plus Qualitätssicherung und Dokumentation.
 
 Voraussetzung: Erfahrung an CNC-Langdrehautomaten.
 
 👉 Wechsel jetzt – Bewerbung in unter 60 Sekunden, ohne Lebenslauf.
 Überschrift:
-Wechsel zu BBZ: 30 Tage Urlaub
+Jetzt wechseln: 30 Tage Urlaub
 Beschreibung:
 Jetzt in 60 Sek. bewerben
 ```

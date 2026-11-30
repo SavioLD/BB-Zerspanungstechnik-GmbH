@@ -224,42 +224,36 @@ gleichem Namen ersetzen).
 - Links zu Impressum und Datenschutz zeigen auf `bbz-technik.de/impressum`
   und `/datenschutz`.
 
-## Creatives (Meta Ads)
+## Creatives (Meta Ads) – anonym, Absender Fachkräftekompass
 
-Alles in `creatives/`. Gerendert wird mit einem Befehl:
+Die Anzeigen laufen **ohne Firmennamen** unter dem Absender
+„Fachkräftekompass". Kein Firmenlogo, keine Ortsangabe genauer als „Raum
+Pforzheim", keine Fertigungsdetails, über die man das Unternehmen finden
+könnte. Das Skript bricht ab, sobald ein Firmenhinweis im Creative steht.
 
 ```bash
 node creatives/build.cjs
 ```
 
-Zwei Designs, jedes in allen drei Anzeigenformaten:
-
 | Datei | Format | Größe |
 |-------|--------|-------|
-| `bbz-vollbild-post-4x5.png` / `bbz-jobkarte-post-4x5.png` | Post (Feed) 4:5 | 1080 × 1350 |
-| `bbz-vollbild-story-9x16.png` / `bbz-jobkarte-story-9x16.png` | Story/Reels 9:16 | 1080 × 1920 |
-| `bbz-vollbild-quer-1-91.png` / `bbz-jobkarte-quer-1-91.png` | Querformat 1,91:1 | 2400 × 1256 (doppelte Auflösung von 1200 × 628) |
+| `fk-vollbild-post-4x5.png` / `fk-jobkarte-post-4x5.png` | Post (Feed) 4:5 | 1080 × 1350 |
+| `fk-vollbild-story-9x16.png` / `fk-jobkarte-story-9x16.png` | Story/Reels 9:16 | 1080 × 1920 |
+| `fk-vollbild-quer-1-91.png` / `fk-jobkarte-quer-1-91.png` | Querformat 1,91:1 | 2400 × 1256 |
 
-- **vollbild:** Mitarbeiter-Foto vollflächig, „Langdreh-Profi gesucht!",
-  Stelle im weißen Balken, Benefits als Sticker (Stern „30 Tage Urlaub"),
-  Button „Jetzt in 60 Sek. bewerben"
+- **vollbild:** Mitarbeiter-Foto vollflächig (Kopf frei), „LANGDREH-PROFI
+  GESUCHT!", Stelle im weißen Balken, Benefits als Sticker, gelber Button
 - **jobkarte:** Foto + weiße Job-Karte mit Stelle, Benefit-Liste,
-  Voraussetzung und blauem Button, Stern „30 Tage Urlaub" und Sticker
-  „Wir stellen ein!" über der Kartenkante
+  Voraussetzung und gelbem Button, Stern „30 Tage Urlaub"
+- Look: fast schwarzes Navy `#0d1626` + Signalgelb `#ffd400` + Weiß,
+  Headlines in Anton (`creatives/fonts/`)
+- Absender-Badge „Fachkräftekompass" ist ein Platzhalter (Schriftzug +
+  Kompass-Symbol). Liegt ein Logo vor: Datei in `bilder/` legen und in
+  `creatives/build.cjs` `LOGO_FK` setzen.
+- Fotos: von bbz-technik.de, **Firmen-Aufnäher auf den Shirts per Inpainting
+  entfernt** → `bilder/website-anonym/`. Die Originale in `bilder/website/`
+  bleiben unverändert.
+- Werbetexte: `creatives/werbetexte.md` – ebenfalls anonym
 
-Blickfänge im CI: Blau/Navy/Grau, dazu ein kräftigeres Blau `#1a62d6` für
-Sticker und Buttons.
-
-Das Skript bricht ab, wenn Inhalt über den Rand läuft, im Story-Format in den
-Sicherheitszonen liegt (oben 270 px, unten 380 px – dort nur Foto/Textur)
-oder der Stern Text verdeckt.
-
-- Logo `bilder/bbz-logo.jpg` unverändert und nie hochskaliert
-- Fotos: Originale von bbz-technik.de in `bilder/website/` (Übergangslösung,
-  bis eigenes Bildmaterial vorliegt)
-- Alle Aussagen aus dem Auftrag oder von bbz-technik.de
-- Werbetexte: `creatives/werbetexte.md` – jede Variante passt zu jedem Motiv
-
-**Facebook-Profil- und Titelbild** folgen, sobald ein Logo in hoher Auflösung
-vorliegt. Das Website-Logo (162 × 95 px) müsste dafür stark hochskaliert
-werden und würde unscharf.
+**Achtung:** Die Karriereseite (`index.html`) ist weiterhin klar als BBZ
+gebrandet. Wer auf die Anzeige klickt, sieht dort das Unternehmen.
