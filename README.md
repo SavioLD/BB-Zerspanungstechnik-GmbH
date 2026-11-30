@@ -234,14 +234,22 @@ node creatives/build.cjs
 
 Das Skript baut jedes Motiv aus HTML/CSS im CI der Karriereseite (gleiche
 Farben, Tilt Warp + Mulish liegen als woff2 in `creatives/fonts/`) und
-rendert es mit Chromium. Es bricht ab, wenn Text über den Rand oder im
-9:16-Format in die Story-Sicherheitszonen läuft.
+rendert es mit Chromium. Es bricht ab, wenn Text über den Rand läuft, sich
+Elemente überlappen oder im 9:16-Format Inhalt in den Story-Sicherheitszonen
+liegt.
 
-| Motiv | Ansatz | Foto (bbz-technik.de) |
-|-------|--------|-----------------------|
-| `benefits` | „30 Tage Urlaub." + alle Benefits | Mitarbeiter mit Drehteilen |
-| `berufsbild` | „Langdreh-Profi gesucht." + Aufgaben + Voraussetzung | Fertigungshalle mit Langdrehern |
-| `qualifier` | „Erfahrung an CNC-Langdrehern?" – filtert auf Qualität | Sichtprüfung mit der Lupe |
+Jedes Motiv stellt **Stelle und Benefits sofort in den Fokus**: Aufhänger →
+„Zerspanungsmechaniker" groß → „Automatendrehtechnik (m/w/d)" → „30 Tage
+Urlaub" als große Kachel → Urlaubs-/Weihnachtsgeld, JobRad, betriebliche
+Altersvorsorge, kostenlose Getränke als Kacheln → Voraussetzung (Erfahrung an
+CNC-Langdrehautomaten, filtert auf Qualität) → „Jetzt bewerben". Die Motive
+unterscheiden sich durch Foto und Aufhänger:
+
+| Motiv | Aufhänger | Foto (bbz-technik.de) |
+|-------|-----------|-----------------------|
+| `wir-suchen-dich` | „Wir suchen dich!" | Mitarbeiter mit Drehteilen |
+| `citizen-star` | „Citizen. Star. Dein Revier?" | Fertigungshalle mit Langdrehern |
+| `langdreh-profis` | „Nur für Langdreh-Profis" | Sichtprüfung mit der Lupe |
 
 Formate: `4x5` (1080 × 1350) und `9x16` (1080 × 1920, oben 270 px und unten
 380 px frei von Inhalten – dort liegt nur eine Hallen-Textur).
