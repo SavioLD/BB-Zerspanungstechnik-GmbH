@@ -77,14 +77,17 @@ html,body{width:${f.w}px;height:${f.h}px;overflow:hidden}
 function vollbild(fk) {
   const f = FORMATE[fk];
   const L = {
-    post:  { foto: '70% 4%/auto 1440px', shade: 'linear-gradient(180deg,rgba(10,42,87,0) 22%,rgba(10,42,87,.55) 38%,rgba(10,42,87,.93) 54%,#0a2a57 70%)',
-             logo: 'left:52px;top:52px', ort: 'right:52px;top:80px;font-size:27px', ct: 'left:60px;right:60px;bottom:52px',
-             h1: 118, hl: 118, job: 30, st: 270, burst: 318, stb: 112, sts: 29, plus: 30, cta: 44, ctaI: 76, gap: 1 },
-    story: { foto: '70% 0%/auto 2000px', shade: 'linear-gradient(180deg,rgba(10,42,87,0) 26%,rgba(10,42,87,.55) 36%,rgba(10,42,87,.93) 47%,#0a2a57 60%)',
-             logo: 'left:52px;top:290px', ort: 'right:52px;top:318px;font-size:27px', ct: 'left:60px;right:60px;bottom:420px',
-             h1: 118, hl: 118, job: 30, st: 270, burst: 318, stb: 112, sts: 29, plus: 30, cta: 44, ctaI: 76, gap: 1, band: true },
-    quer:  { foto: '88% 14%/auto 900px', shade: 'linear-gradient(90deg,#0a2a57 0%,#0a2a57 42%,rgba(10,42,87,.82) 54%,rgba(10,42,87,.15) 72%,rgba(10,42,87,0) 100%)',
-             logo: 'left:26px;top:24px', ort: 'right:24px;top:24px;font-size:15px', ct: 'left:32px;width:600px;bottom:26px',
+    /* Foto-Ausschnitte: Kopf im Original bei x 1260–1780 / y 40–620 px.
+       Er steht in jedem Format komplett über dem Textblock; der Verlauf
+       beginnt erst unter dem Kinn. */
+    post:  { foto: '-449px 0px/auto 1178px', shade: 'linear-gradient(180deg,rgba(10,42,87,.10) 0px,rgba(10,42,87,0) 140px,rgba(10,42,87,0) 410px,rgba(10,42,87,.6) 480px,rgba(10,42,87,.92) 610px,#0a2a57 760px)',
+             logo: 'left:52px;top:52px', ort: 'left:52px;top:196px;font-size:27px', ct: 'left:60px;right:60px;bottom:52px',
+             h1: 106, hl: 106, job: 30, st: 248, burst: 290, stb: 104, sts: 28, plus: 29, cta: 43, ctaI: 74, gap: .9 },
+    story: { foto: '-920px 0px/auto 1707px', shade: 'linear-gradient(180deg,rgba(10,42,87,.10) 0px,rgba(10,42,87,0) 160px,rgba(10,42,87,0) 600px,rgba(10,42,87,.6) 680px,rgba(10,42,87,.92) 820px,#0a2a57 980px)',
+             logo: 'left:52px;top:290px', ort: 'left:52px;top:434px;font-size:27px', ct: 'left:60px;right:60px;bottom:420px',
+             h1: 106, hl: 106, job: 30, st: 248, burst: 290, stb: 104, sts: 28, plus: 29, cta: 43, ctaI: 74, gap: .9, band: true },
+    quer:  { foto: '140px 0px/auto 854px', shade: 'linear-gradient(90deg,#0a2a57 0px,#0a2a57 470px,rgba(10,42,87,.8) 600px,rgba(10,42,87,0) 740px)',
+             logo: 'left:26px;top:24px', ort: 'right:24px;bottom:24px;font-size:15px', ct: 'left:32px;width:600px;bottom:26px',
              h1: 64, hl: 64, job: 17, st: 132, burst: 156, stb: 56, sts: 15, plus: 16, cta: 25, ctaI: 42, gap: .5 },
   }[fk];
   const g = L.gap;
