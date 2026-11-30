@@ -241,15 +241,15 @@ node creatives/build.cjs
 | `fk-vollbild-story-9x16.png` / `fk-jobkarte-story-9x16.png` | Story/Reels 9:16 | 1080 × 1920 |
 | `fk-vollbild-quer-1-91.png` / `fk-jobkarte-quer-1-91.png` | Querformat 1,91:1 | 2400 × 1256 |
 
-- **vollbild:** Mitarbeiter-Foto vollflächig (Kopf frei), „LANGDREH-PROFI
-  GESUCHT!", Stelle im weißen Balken, Benefits als Sticker, gelber Button
-- **jobkarte:** Foto + weiße Job-Karte mit Stelle, Benefit-Liste,
-  Voraussetzung und gelbem Button, Stern „30 Tage Urlaub"
-- Look: fast schwarzes Navy `#0d1626` + Signalgelb `#ffd400` + Weiß,
-  Headlines in Anton (`creatives/fonts/`)
-- Absender-Badge „Fachkräftekompass" ist ein Platzhalter (Schriftzug +
-  Kompass-Symbol). Liegt ein Logo vor: Datei in `bilder/` legen und in
-  `creatives/build.cjs` `LOGO_FK` setzen.
+- **vollbild:** Mitarbeiter-Foto vollflächig (Kopf frei), „Langdreh-Profi?
+  Wir haben den Job.", Stelle, Benefits als Glas-Kacheln, blauer Button
+- **jobkarte:** „Neuer Treffer"-Karte wie auf der Kompass-Website: Stelle,
+  Benefit-Liste, Voraussetzung, blauer Button
+- CI von der-fachkraefte-kompass.com: Nachtblau `#0F1B2D`, Akzent `#2B59C3`,
+  Hellblau `#7FA2F0`/`#9DB8F5`, Schrift Plus Jakarta Sans
+  (`creatives/fonts/`), Orbit-Linien aus dem Website-Hero
+- Logo unverändert aus dem Seitenkopf übernommen:
+  `bilder/fachkraefte-kompass-logo-hell.svg` / `-dunkel.svg`
 - Fotos: von bbz-technik.de, **Firmen-Aufnäher auf den Shirts per Inpainting
   entfernt** → `bilder/website-anonym/`. Die Originale in `bilder/website/`
   bleiben unverändert.

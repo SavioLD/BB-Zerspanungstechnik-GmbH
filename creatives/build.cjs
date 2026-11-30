@@ -1,22 +1,22 @@
 /* =====================================================================
-   Creatives Meta Ads – Absender: Fachkräftekompass (anonym)
+   Creatives Meta Ads – Absender: Fachkräfte Kompass (anonym)
    node creatives/build.cjs
 
-   Die Anzeigen nennen KEIN Unternehmen: kein Firmenname, kein Firmenlogo,
-   keine Ortsangabe genauer als „Raum Pforzheim". Auf den Fotos sind die
-   Firmen-Aufnäher entfernt (bilder/website-anonym/). Das Skript bricht ab,
-   wenn ein Firmenhinweis im Creative steht.
+   CI von der-fachkraefte-kompass.com (assets/marke.css):
+     Nachtblau #0F1B2D · Akzent #2B59C3 · Hellblau #7FA2F0 / #9DB8F5 ·
+     Akzent-hell #EAF0FB · Fläche #F6F7F9 · Text-2 #4A5568
+     Schrift Plus Jakarta Sans (Display 700/800, Tracking −0,02 em)
+     Logo: bilder/fachkraefte-kompass-logo-hell.svg / -dunkel.svg
+           (unverändert aus dem Seitenkopf übernommen)
+     Markenelement: Orbit-Linien wie im Hero der Website
 
-   Zwei Designs × drei Formate:
-     vollbild  – Mitarbeiter-Foto vollflächig, riesige Headline, Sticker
-     jobkarte  – Foto + weiße Job-Karte mit Benefit-Liste und Button
-   Formate:
-     post   4:5    1080 × 1350   (Feed)
-     story  9:16   1080 × 1920   (oben 270 px, unten 380 px frei von Inhalten)
-     quer   1,91:1 1200 × 628 CSS-px, gerendert als 2400 × 1256
-   Look: fast schwarzes Navy + Signalgelb + Weiß, Headlines in Anton.
-   Absender-Badge „Fachkräftekompass": Platzhalter, bis ein Logo vorliegt
-   (dann LOGO_FK setzen).
+   Anonym: kein Firmenname, kein Firmenlogo, Ort nur „Raum Pforzheim",
+   Firmen-Aufnäher auf den Fotos entfernt (bilder/website-anonym/).
+   Das Skript bricht ab bei Firmenhinweisen, Textüberlauf, Inhalt in den
+   Story-Sicherheitszonen oder zu breiten Headlines.
+
+   Designs: vollbild (dunkel, Foto vollflächig) · jobkarte („Neuer Treffer")
+   Formate: post 4:5 1080×1350 · story 9:16 1080×1920 · quer 1,91:1 2400×1256
    Alle Aussagen zur Stelle stammen aus dem Auftrag.
    ===================================================================== */
 const { chromium } = require('playwright');
@@ -24,12 +24,11 @@ const fs = require('fs');
 const path = require('path');
 const DIR = __dirname;
 
-const LOGO_FK = null;            // z. B. '../bilder/fachkraeftekompass-logo.png'
 const ORT = 'Raum Pforzheim';
 const FOTO = { m1: 'foto-mitarbeiter-1.jpg', m2: 'foto-mitarbeiter-2.jpg', halle: 'foto-halle.jpg' };
+const LOGO = { hell: '../bilder/fachkraefte-kompass-logo-hell.svg', dunkel: '../bilder/fachkraefte-kompass-logo-dunkel.svg' };
 const VERBOTEN = [/BBZ/i, /Zerspanungstechnik/i, /K[öo]nigsbach/i, /Breitwiese/i, /Braun/i];
-
-const C = { navy: '#0d1626', navy2: '#16243d', gelb: '#ffd400', weiss: '#ffffff', grau: '#8a93a3' };
+const C = { nacht: '#0F1B2D', nacht2: '#18273F', akzent: '#2B59C3', akzentT: '#234BA8', hb: '#7FA2F0', hb2: '#9DB8F5', hell: '#EAF0FB', flaeche: '#F6F7F9', t2: '#4A5568', t2d: '#A3AEBF' };
 
 const FORMATE = {
   post:  { w: 1080, h: 1350, dsf: 1, safeTop: 0,   safeBottom: 0,   label: '4x5'  },
@@ -37,147 +36,146 @@ const FORMATE = {
   quer:  { w: 1200, h: 628,  dsf: 2, safeTop: 0,   safeBottom: 0,   label: '1-91' },
 };
 
-const SVG = (d, sw = 2.4) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const SVG = (d, sw = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I = {
-  check:   SVG('<path d="M20 6 9 17l-5-5"/>', 3.6),
-  arrow:   SVG('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 3.2),
-  pin:     SVG('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>', 2.6),
-  rad:     SVG('<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>', 2),
-  geld:    SVG('<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>', 2),
-  kompass: SVG('<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>', 2.2),
+  check:  SVG('<path d="M20 6 9 17l-5-5"/>', 3),
+  arrow:  SVG('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 2.6),
+  pin:    SVG('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
+  urlaub: SVG('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>'),
+  geld:   SVG('<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>'),
+  rad:    SVG('<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>'),
+  bav:    SVG('<path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/>'),
+  drink:  SVG('<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/>'),
 };
-function burst(n = 22, inner = 0.84) {
-  const pts = [];
-  for (let i = 0; i < n * 2; i++) {
-    const r = i % 2 ? inner : 1, a = (Math.PI * i) / n - Math.PI / 2;
-    pts.push(`${(50 + 50 * r * Math.cos(a)).toFixed(2)}% ${(50 + 50 * r * Math.sin(a)).toFixed(2)}%`);
-  }
-  return `polygon(${pts.join(',')})`;
-}
+const BENEFITS = [
+  [I.urlaub, '30 Tage Urlaub'], [I.geld, 'Urlaubs- &amp; Weihnachtsgeld'], [I.rad, 'JobRad'],
+  [I.bav, 'Betriebliche Altersvorsorge'], [I.drink, 'Kostenlose Getränke'],
+];
 const JOB = 'Zerspanungsmechaniker Automatendrehtechnik (m/w/d)';
+/* Die Schriftdatei setzt Punkte mit zu viel Vorbreite – in Headline/Button heranrücken */
+const PT = t => t.replace(/\./g, '<span class="pt">.</span>');
+/* Orbit-Linien wie im Hero der Website (Kreise r 170/270/375 + Punkt) */
+const ORBIT = (cls, style) => `<svg class="${cls}" style="${style}" viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="400" cy="400" r="170"/><circle cx="400" cy="400" r="270"/><circle cx="400" cy="400" r="375"/></g><circle cx="591" cy="209" r="10" fill="${C.hb}"/><circle cx="139" cy="470" r="6" fill="currentColor"/></svg>`;
 
-function base(f, s) {   // s = Skalierung für Absender
+function base(f) {
   return `
-@font-face{font-family:"Anton";src:url("fonts/anton-latin.woff2") format("woff2")}
-@font-face{font-family:"Mulish";src:url("fonts/mulish-latin.woff2") format("woff2");font-weight:200 1000}
+@font-face{font-family:"PJS";src:url("fonts/plus-jakarta-sans-var.woff2") format("woff2");font-weight:400 800}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:${f.w}px;height:${f.h}px;overflow:hidden}
-.c{position:relative;width:${f.w}px;height:${f.h}px;overflow:hidden;font-family:Mulish,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;background:${C.navy}}
-.an{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
-.sender{position:absolute;display:flex;align-items:center;gap:${12 * s}px;background:#fff;color:${C.navy};border-radius:999px;padding:${10 * s}px ${26 * s}px ${10 * s}px ${10 * s}px;font-weight:900;font-size:${33 * s}px;line-height:1;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:6}
-.sender i{display:grid;place-items:center;width:${58 * s}px;height:${58 * s}px;border-radius:50%;background:${C.gelb};color:${C.navy}}
-.sender svg{width:${36 * s}px;height:${36 * s}px}
-.sender img{display:block;height:${70 * s}px;width:auto}
-.ort{position:absolute;display:flex;align-items:center;gap:.36em;background:${C.navy};font-weight:900;padding:.44em .8em .44em .58em;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:6}
-.ort svg{width:1.1em;height:1.1em;color:${C.gelb}}
-.band{position:absolute;left:0;right:0;bottom:0;height:${f.safeBottom + 40}px;background:linear-gradient(180deg,${C.navy} 0%,rgba(13,22,38,.82) 40%,rgba(13,22,38,.66) 100%),url("../bilder/website-anonym/${FOTO.halle}") 50% 60%/cover no-repeat}
-.burstw{position:absolute;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45));z-index:7}
-.burst{width:100%;height:100%;background:${C.gelb};clip-path:${burst()};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:${C.navy}}
-.burst b{font-family:"Anton";font-weight:400;line-height:.86}
-.burst span{font-family:"Anton";text-transform:uppercase;line-height:1}
+.c{position:relative;width:${f.w}px;height:${f.h}px;overflow:hidden;font-family:PJS,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;background:${C.nacht}}
+.logo{position:absolute;display:block;z-index:6;width:auto}
+.pt{margin-left:-.16em}
+.orbit{position:absolute;color:#fff;opacity:.2;z-index:2;pointer-events:none}
+.band{position:absolute;left:0;right:0;bottom:0;height:${f.safeBottom + 40}px;background:linear-gradient(180deg,${C.nacht} 0%,rgba(15,27,45,.84) 40%,rgba(15,27,45,.7) 100%),url("../bilder/website-anonym/${FOTO.halle}") 50% 60%/cover no-repeat;z-index:1}
 `;
 }
-const SENDER = () => LOGO_FK ? `<img src="${LOGO_FK}" alt="Fachkräftekompass">` : `<i>${I.kompass}</i><span>Fachkräftekompass</span>`;
 
-/* ---------------- Design A – Vollbild ---------------- */
+/* ---------------- Design A – Vollbild (dunkel) ---------------- */
 function vollbild(fk) {
   const f = FORMATE[fk];
   const L = {
-    post:  { foto: '-449px 0px/auto 1178px', shade: `linear-gradient(180deg,rgba(13,22,38,.12) 0px,rgba(13,22,38,0) 160px,rgba(13,22,38,0) 410px,rgba(13,22,38,.62) 480px,rgba(13,22,38,.93) 610px,${C.navy} 760px)`,
-             sender: 'left:48px;top:48px', ort: 'left:52px;top:150px;font-size:27px', ct: 'left:56px;right:56px;bottom:50px', s: 1,
-             h1: 124, hl: 118, job: 30, st: 244, burst: 292, stb: 118, sts: 30, ssm: 28, plus: 29, cta: 44, ctaI: 76, gap: .9 },
-    story: { foto: '-920px 0px/auto 1707px', shade: `linear-gradient(180deg,rgba(13,22,38,.12) 0px,rgba(13,22,38,0) 160px,rgba(13,22,38,0) 600px,rgba(13,22,38,.62) 680px,rgba(13,22,38,.93) 820px,${C.navy} 980px)`,
-             sender: 'left:48px;top:290px', ort: 'left:52px;top:392px;font-size:27px', ct: 'left:56px;right:56px;bottom:420px', s: 1,
-             h1: 124, hl: 118, job: 30, st: 244, burst: 292, stb: 118, sts: 30, ssm: 28, plus: 29, cta: 44, ctaI: 76, gap: .9, band: true },
-    quer:  { foto: '140px 0px/auto 854px', shade: `linear-gradient(90deg,${C.navy} 0px,${C.navy} 470px,rgba(13,22,38,.82) 600px,rgba(13,22,38,0) 740px)`,
-             sender: 'left:24px;top:22px', ort: 'right:24px;bottom:24px;font-size:15px', ct: 'left:30px;width:600px;bottom:24px', s: .52,
-             h1: 70, hl: 66, job: 17, st: 128, burst: 152, stb: 62, sts: 16, ssm: 15, plus: 16, cta: 25, ctaI: 42, gap: .5 },
+    post:  { foto: '-449px 0px/auto 1178px', shade: `linear-gradient(180deg,rgba(15,27,45,.55) 0px,rgba(15,27,45,0) 170px,rgba(15,27,45,0) 380px,rgba(15,27,45,.7) 470px,rgba(15,27,45,.95) 590px,${C.nacht} 720px)`,
+             logo: 'left:56px;top:54px;height:40px', orbit: 'left:250px;top:-150px;width:700px;height:700px', ct: 'left:56px;right:56px;bottom:52px',
+             eb: 24, h1: 96, job: 27, tile: 27, ti: 30, tpad: '18px 20px', cta: 38, req: 23, gap: 1 },
+    story: { foto: '-790px 0px/auto 1707px', shade: `linear-gradient(180deg,rgba(15,27,45,.55) 0px,rgba(15,27,45,0) 380px,rgba(15,27,45,0) 590px,rgba(15,27,45,.7) 680px,rgba(15,27,45,.95) 800px,${C.nacht} 940px)`,
+             logo: 'left:56px;top:292px;height:40px', orbit: 'left:180px;top:20px;width:860px;height:860px', ct: 'left:56px;right:56px;bottom:420px',
+             eb: 24, h1: 96, job: 27, tile: 27, ti: 30, tpad: '18px 20px', cta: 38, req: 23, gap: 1, band: true },
+    quer:  { foto: '140px 0px/auto 854px', shade: `linear-gradient(90deg,${C.nacht} 0px,${C.nacht} 480px,rgba(15,27,45,.85) 600px,rgba(15,27,45,0) 740px)`,
+             logo: 'left:30px;top:26px;height:22px', orbit: 'left:690px;top:-120px;width:520px;height:520px', ct: 'left:30px;width:600px;bottom:24px',
+             eb: 13, h1: 50, job: 15, tile: 15, ti: 17, tpad: '9px 11px', cta: 21, req: 12.5, gap: .54 },
   }[fk];
   const g = L.gap;
-  return `<style>${base(f, L.s)}
+  return `<style>${base(f)}
 .foto{position:absolute;inset:0;background:url("../bilder/website-anonym/${FOTO.m1}") ${L.foto} no-repeat}
-.shade{position:absolute;inset:0;background:${L.shade}}
+.shade{position:absolute;inset:0;background:${L.shade};z-index:1}
 .ct{position:absolute;${L.ct};display:flex;flex-direction:column;z-index:5}
-h1{font-size:${L.h1}px;line-height:.92;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.4)}
-.hl{align-self:flex-start;margin-top:${12 * g}px;font-size:${L.hl}px;line-height:1;background:${C.gelb};color:${C.navy};padding:${8 * g}px ${24 * g}px ${10 * g}px;border-radius:${14 * g}px;transform:rotate(-2.5deg);transform-origin:left center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
-.job{align-self:flex-start;margin-top:${30 * g}px;background:#fff;color:${C.navy};font-weight:900;font-size:${L.job}px;line-height:1.15;padding:${12 * g}px ${20 * g}px;border-radius:${12 * g}px;white-space:nowrap}
-.st{display:flex;align-items:center;justify-content:space-between;margin-top:${30 * g}px}
-.s{width:${L.st}px;height:${L.st}px;border-radius:50%;background:#fff;color:${C.navy};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 ${8 * g}px rgba(255,212,0,.35),0 20px 40px rgba(0,0,0,.4)}
-.s:nth-child(2){transform:rotate(4deg)}.s:nth-child(3){transform:rotate(-3deg)}
-.s span{font-weight:900;font-size:${L.ssm}px;line-height:1.1}
-.s svg{width:${L.st * .34}px;height:${L.st * .34}px;color:${C.navy};margin-bottom:${6 * g}px}
-.burstw.inline{position:relative;width:${L.burst}px;height:${L.burst}px;transform:rotate(-9deg)}
-.burst b{font-size:${L.stb}px}.burst span{font-size:${L.sts}px}
-.plus{margin-top:${26 * g}px;font-weight:900;font-size:${L.plus}px;color:#e6e9ef}
-.plus b{color:${C.gelb}}
-.cta{margin-top:${26 * g}px;display:flex;align-items:center;justify-content:space-between;background:${C.gelb};color:${C.navy};border-radius:999px;padding:${18 * g}px ${18 * g}px ${18 * g}px ${46 * g}px;font-weight:900;font-size:${L.cta}px;box-shadow:0 0 0 ${10 * g}px rgba(255,212,0,.25),0 18px 40px rgba(0,0,0,.4)}
-.cta i{display:grid;place-items:center;width:${L.ctaI}px;height:${L.ctaI}px;border-radius:50%;background:${C.navy};color:${C.gelb}}.cta svg{width:${L.ctaI * .55}px;height:${L.ctaI * .55}px}
+.eb{font-weight:700;font-size:${L.eb}px;letter-spacing:.14em;text-transform:uppercase;color:${C.hb2};display:flex;align-items:center;gap:${12 * g}px}
+.eb i{width:${10 * g}px;height:${10 * g}px;border-radius:50%;background:${C.hb};box-shadow:0 0 0 ${5 * g}px rgba(127,162,240,.25)}
+h1{font-weight:800;font-size:${L.h1}px;line-height:1.02;letter-spacing:-.035em;margin-top:${14 * g}px}
+h1 .hl{display:block;color:${C.hb2}}
+.job{align-self:flex-start;margin-top:${22 * g}px;font-weight:700;font-size:${L.job}px;line-height:1.2;color:#fff;background:rgba(255,255,255,.1);border:${1.5 * g}px solid rgba(255,255,255,.22);padding:${12 * g}px ${18 * g}px;border-radius:${12 * g}px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:${12 * g}px;margin-top:${26 * g}px}
+.tile{display:flex;align-items:center;gap:${14 * g}px;background:rgba(255,255,255,.08);border:${1.5 * g}px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);border-radius:${16 * g}px;padding:${L.tpad};font-weight:700;font-size:${L.tile}px;line-height:1.15;min-height:${78 * g}px}
+.tile svg{flex:0 0 ${L.ti}px;width:${L.ti}px;height:${L.ti}px;color:${C.hb2}}
+.tile.top{background:${C.akzent};border-color:${C.akzent};font-weight:800}
+.tile.top svg{color:#fff}
+.tile.voll{grid-column:span 2}
+.req{display:flex;align-items:center;gap:${10 * g}px;margin-top:${18 * g}px;font-weight:600;font-size:${L.req}px;color:${C.t2d}}
+.req svg{width:${L.req * 1.1}px;height:${L.req * 1.1}px;color:${C.hb2}}
+.cta{margin-top:${22 * g}px;display:flex;align-items:center;justify-content:center;gap:${16 * g}px;background:${C.akzent};color:#fff;border-radius:${16 * g}px;padding:${26 * g}px;font-weight:800;font-size:${L.cta}px;letter-spacing:-.01em;box-shadow:0 ${18 * g}px ${44 * g}px rgba(43,89,195,.5)}
+.cta svg{width:${L.cta}px;height:${L.cta}px}
+.mini{margin-top:${12 * g}px;text-align:center;font-weight:600;font-size:${L.req}px;color:${C.t2d}}
 </style><div class="c">
 <div class="foto"></div><div class="shade"></div>${L.band ? '<div class="band"></div>' : ''}
-<div class="sender" data-key style="${L.sender}">${SENDER()}</div>
-<div class="ort" data-key style="${L.ort}">${I.pin}${ORT}</div>
+${ORBIT('orbit', L.orbit)}
+<img class="logo" data-key src="${LOGO.hell}" style="${L.logo}" alt="Fachkräfte Kompass">
 <div class="ct" data-key>
-  <h1 class="an">Langdreh-Profi</h1>
-  <div class="hl an">gesucht!</div>
+  <div class="eb"><i></i>Jobangebot · ${ORT}</div>
+  <h1>Langdreh-Profi?<span class="hl">${PT('Wir haben den Job.')}</span></h1>
   <div class="job">${JOB}</div>
-  <div class="st">
-    <div class="burstw inline"><div class="burst"><b>30</b><span>Tage<br>Urlaub</span></div></div>
-    <div class="s">${I.geld}<span>Urlaubs- &amp;<br>Weihnachts-<br>geld</span></div>
-    <div class="s">${I.rad}<span>JobRad</span></div>
+  <div class="grid">
+    ${BENEFITS.map(([ic, t], i) => `<div class="tile${i === 0 ? ' top' : ''}${i === 4 ? ' voll' : ''}">${ic}<span>${t}</span></div>`).join('')}
   </div>
-  <div class="plus"><b>+</b> Betriebliche Altersvorsorge &nbsp;<b>+</b> Kostenlose Getränke</div>
-  <div class="cta">Jetzt in 60 Sek. bewerben<i>${I.arrow}</i></div>
+  <div class="req">${I.check}<span>Voraussetzung: Erfahrung an CNC-Langdrehautomaten</span></div>
+  <div class="cta"><span>${PT('Jetzt in 60 Sek. bewerben')}</span>${I.arrow}</div>
+  <div class="mini">Ohne Lebenslauf · Ohne Anschreiben</div>
 </div></div>`;
 }
 
-/* ---------------- Design C – Job-Karte ---------------- */
+/* ---------------- Design C – Job-Karte („Neuer Treffer") ---------------- */
 function jobkarte(fk) {
   const f = FORMATE[fk];
   const L = {
-    post:  { foto: 'left:0;right:0;top:0;height:720px', fpos: '50% 16%/cover', card: 'left:40px;right:40px;bottom:40px',
-             sender: 'left:44px;top:44px', ort: 'right:48px;top:58px;font-size:27px', burst: 'right:42px;top:322px;width:300px;height:300px', s: 1,
-             pad: '60px 46px 44px', pill: 32, h1: 86, sub: 38, chk: 30, ci: 46, req: 25, cta: 46, rad: 38, g: 1 },
-    story: { foto: 'left:0;right:0;top:0;height:1060px', fpos: '50% 20%/cover', card: 'left:40px;right:40px;bottom:400px',
-             sender: 'left:44px;top:290px', ort: 'right:48px;top:304px;font-size:27px', burst: 'right:42px;top:534px;width:300px;height:300px', s: 1,
-             pad: '60px 46px 44px', pill: 32, h1: 86, sub: 38, chk: 30, ci: 46, req: 25, cta: 46, rad: 38, g: 1, band: true },
-    quer:  { foto: 'left:0;top:0;bottom:0;width:560px', fpos: '50% 18%/cover', card: 'left:500px;right:22px;top:40px;bottom:22px',
-             sender: 'left:20px;top:20px', ort: 'left:22px;bottom:22px;font-size:15px', burst: 'left:330px;top:372px;width:184px;height:184px', s: .52,
-             pad: '40px 30px 26px', pill: 18, h1: 58, sub: 24, chk: 24, ci: 36, req: 16, cta: 30, rad: 22, g: .8 },
+    post:  { foto: 'left:0;right:0;top:0;height:640px', fpos: '50% 15%/cover', card: 'left:40px;right:40px;bottom:40px',
+             logo: 'left:52px;top:50px;height:40px', orbit: 'left:-260px;top:520px;width:900px;height:900px',
+             pad: '40px 46px 44px', chip: 24, h1: 72, sub: 34, li: 27, lic: 40, req: 22, cta: 38, rad: 30, g: 1 },
+    story: { foto: 'left:0;right:0;top:0;height:1000px', fpos: '18% 18%/cover', card: 'left:40px;right:40px;bottom:400px',
+             logo: 'left:52px;top:292px;height:40px', orbit: 'left:-300px;top:820px;width:1000px;height:1000px',
+             pad: '40px 46px 44px', chip: 24, h1: 72, sub: 34, li: 27, lic: 40, req: 22, cta: 38, rad: 30, g: 1, band: true },
+    quer:  { foto: 'left:0;top:0;bottom:0;width:560px', fpos: '50% 18%/cover', card: 'left:510px;right:22px;top:22px;bottom:22px',
+             logo: 'left:24px;top:24px;height:22px', orbit: 'left:820px;top:-200px;width:600px;height:600px',
+             pad: '26px 30px 26px', chip: 15, h1: 46, sub: 23, li: 19, lic: 29, req: 14.5, cta: 23, rad: 20, g: .7 },
   }[fk];
   const g = L.g;
-  return `<style>${base(f, L.s)}
-.foto{position:absolute;${L.foto};background:url("../bilder/website-anonym/${FOTO.m2}") ${L.fpos} no-repeat}
-.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,38,.15),rgba(13,22,38,0) 45%,rgba(13,22,38,.6))}
-.card{position:absolute;${L.card};background:#fff;color:${C.navy};border-radius:${L.rad}px;padding:${L.pad};box-shadow:0 0 0 ${8 * g}px rgba(255,212,0,.35),0 30px 70px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:5}
-.pill{position:absolute;left:${40 * g}px;top:${-30 * g}px;background:${C.gelb};color:${C.navy};font-size:${L.pill}px;padding:${10 * g}px ${24 * g}px;border-radius:${14 * g}px;transform:rotate(-3deg);box-shadow:0 14px 30px rgba(0,0,0,.35)}
-h1{font-size:${L.h1}px;line-height:.95;color:${C.navy};white-space:nowrap}
-.sub{font-weight:900;font-size:${L.sub}px;color:#2b3a55;margin-top:${8 * g}px}
-.chk{display:grid;grid-template-columns:1fr 1fr;gap:${16 * g}px ${20 * g}px;margin-top:${26 * g}px;padding-top:${24 * g}px;border-top:${3 * g}px solid #e6e9ef}
-.chk div{display:flex;align-items:center;gap:${14 * g}px;font-weight:900;font-size:${L.chk}px;line-height:1.12}
-.chk i{flex:0 0 ${L.ci}px;height:${L.ci}px;border-radius:50%;display:grid;place-items:center;background:${C.navy};color:${C.gelb}}.chk svg{width:${L.ci * .6}px;height:${L.ci * .6}px}
-.req{margin-top:${22 * g}px;font-weight:800;font-size:${L.req}px;color:#5b6475}
-.cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:${18 * g}px;background:${C.gelb};color:${C.navy};border-radius:${22 * g}px;padding:${26 * g}px;font-weight:900;font-size:${L.cta}px;box-shadow:0 0 0 ${7 * g}px rgba(255,212,0,.3),0 14px 30px rgba(0,0,0,.25)}
+  return `<style>${base(f)}
+.foto{position:absolute;${L.foto};background:url("../bilder/website-anonym/${FOTO.m2}") ${L.fpos} no-repeat;z-index:1}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,45,.6) 0%,rgba(15,27,45,0) 26%,rgba(15,27,45,0) 60%,rgba(15,27,45,.85) 100%)}
+${fk === 'quer' ? `.foto::after{background:linear-gradient(90deg,rgba(15,27,45,0) 70%,rgba(15,27,45,.9) 100%),linear-gradient(180deg,rgba(15,27,45,.55) 0%,rgba(15,27,45,0) 25%)}` : ''}
+.card{position:absolute;${L.card};background:#fff;color:${C.nacht};border-radius:${L.rad}px;padding:${L.pad};box-shadow:0 ${30 * g}px ${80 * g}px rgba(0,0,0,.45);display:flex;flex-direction:column;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:${12 * g}px}
+.chip{display:inline-flex;align-items:center;gap:${10 * g}px;background:${C.hell};color:${C.akzentT};font-weight:800;font-size:${L.chip}px;padding:${9 * g}px ${16 * g}px;border-radius:999px}
+.chip i{width:${11 * g}px;height:${11 * g}px;border-radius:50%;background:${C.akzent};box-shadow:0 0 0 ${5 * g}px rgba(43,89,195,.18)}
+.ort{display:inline-flex;align-items:center;gap:${7 * g}px;font-weight:700;font-size:${L.chip}px;color:${C.t2}}
+.ort svg{width:${L.chip * 1.15}px;height:${L.chip * 1.15}px;color:${C.akzent}}
+h1{font-weight:800;font-size:${L.h1}px;line-height:1.02;letter-spacing:-.035em;margin-top:${20 * g}px;white-space:nowrap}
+.sub{font-weight:700;font-size:${L.sub}px;color:${C.akzent};margin-top:${6 * g}px;letter-spacing:-.01em}
+.list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:${14 * g}px ${22 * g}px;margin-top:${24 * g}px;padding-top:${24 * g}px;border-top:${2 * g}px solid #E3E7EE}
+.list li{display:flex;align-items:center;gap:${13 * g}px;font-weight:700;font-size:${L.li}px;line-height:1.15}
+.list i{flex:0 0 ${L.lic}px;height:${L.lic}px;border-radius:50%;display:grid;place-items:center;background:${C.hell};color:${C.akzent}}
+.list i svg{width:${L.lic * .55}px;height:${L.lic * .55}px}
+.list li.top1{font-weight:800}
+.list li.top1 i{background:${C.akzent};color:#fff}
+.req{margin-top:${20 * g}px;font-weight:600;font-size:${L.req}px;color:${C.t2}}
+.cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:${16 * g}px;background:${C.akzent};color:#fff;border-radius:${16 * g}px;padding:${26 * g}px;font-weight:800;font-size:${L.cta}px;letter-spacing:-.01em;box-shadow:0 ${14 * g}px ${34 * g}px rgba(43,89,195,.35)}
 .cta svg{width:${L.cta}px;height:${L.cta}px}
-.ctaspace{height:${24 * g}px;flex:0 0 auto}
-.burstw.k{transform:rotate(9deg)}
-.burst b{font-size:${118 * g}px}.burst span{font-size:${34 * g}px}
-${fk === 'quer' ? '.card{justify-content:center}.cta{margin-top:0}.ctaspace{height:22px}.chk{gap:18px 16px}.chk div{font-size:25px}.req{font-size:17px}' : ''}
+.ctaspace{flex:0 0 ${22 * g}px}
+.mini{margin-top:${12 * g}px;text-align:center;font-weight:600;font-size:${L.req}px;color:${C.t2}}
+${fk === 'quer' ? '.card{justify-content:center}.cta{margin-top:0}' : ''}
 </style><div class="c">
+${ORBIT('orbit', L.orbit)}
 <div class="foto"></div>${L.band ? '<div class="band"></div>' : ''}
-<div class="sender" data-key style="${L.sender}">${SENDER()}</div>
-<div class="ort" data-key style="${L.ort}">${I.pin}${ORT}</div>
-<div class="burstw k" data-key style="${L.burst}"><div class="burst"><b>30</b><span>Tage<br>Urlaub</span></div></div>
+<img class="logo" data-key src="${LOGO.hell}" style="${L.logo}" alt="Fachkräfte Kompass">
 <div class="card" data-key>
-  <span class="pill an">Wir suchen dich!</span>
-  <h1 class="an">Zerspanungsmechaniker</h1>
+  <div class="top"><span class="chip"><i></i>Neuer Treffer</span><span class="ort">${I.pin}${ORT}</span></div>
+  <h1>Zerspanungsmechaniker</h1>
   <div class="sub">Automatendrehtechnik (m/w/d)</div>
-  <div class="chk">
-    <div><i>${I.check}</i>Urlaubs- &amp; Weihnachtsgeld</div><div><i>${I.check}</i>JobRad</div>
-    <div><i>${I.check}</i>Betriebliche Altersvorsorge</div><div><i>${I.check}</i>Kostenlose Getränke</div>
-  </div>
+  <ul class="list">
+    ${BENEFITS.map(([, t], i) => `<li class="${i === 0 ? 'top1' : ''}"><i>${I.check}</i><span>${t}</span></li>`).join('')}
+  </ul>
   <div class="req">Voraussetzung: Erfahrung an CNC-Langdrehautomaten</div>
   <div class="ctaspace"></div>
-  <div class="cta">Jetzt in 60 Sek. bewerben ${I.arrow}</div>
+  <div class="cta"><span>${PT('Jetzt in 60 Sek. bewerben')}</span>${I.arrow}</div>
+  <div class="mini">Ohne Lebenslauf · Ohne Anschreiben</div>
 </div></div>`;
 }
 
@@ -185,6 +183,7 @@ const DESIGNS = { vollbild, jobkarte };
 
 (async () => {
   for (const f of Object.values(FOTO)) if (!fs.existsSync(path.join(DIR, '..', 'bilder/website-anonym', f))) throw new Error('Foto fehlt: ' + f);
+  for (const f of Object.values(LOGO)) if (!fs.existsSync(path.join(DIR, f))) throw new Error('Logo fehlt: ' + f);
   for (const old of fs.readdirSync(DIR)) if (/^(bbz|fk)-.*\.png$/.test(old)) fs.unlinkSync(path.join(DIR, old));
 
   const browser = await chromium.launch();
@@ -203,18 +202,13 @@ const DESIGNS = { vollbild, jobkarte };
           if (r.left < 12 || r.right > W - 12 || r.top < Math.max(12, sT) || r.bottom > H - Math.max(12, sB)) bad.push(`${el.className}: ${Math.round(r.left)},${Math.round(r.top)}–${Math.round(r.right)},${Math.round(r.bottom)}`);
         });
         const ct = document.querySelector('.ct, .card'); const cr = ct.getBoundingClientRect();
-        ct.querySelectorAll('*').forEach(el => { const r = el.getBoundingClientRect(); if (r.width && (r.right > cr.right + 14 || r.left < cr.left - 60)) bad.push('ragt raus: ' + (el.className || el.tagName)); });
-        /* Headline: ohne Toleranz innerhalb des Inhaltsbereichs */
-        { const cs = getComputedStyle(ct), inner = cr.right - parseFloat(cs.paddingRight);
-          ct.querySelectorAll('h1, .job').forEach(h => { if (h.getBoundingClientRect().right > inner + 1) bad.push('Headline zu breit: ' + h.className); }); }
-        const bw = document.querySelector('.burstw.k');
-        if (bw) { const br = bw.getBoundingClientRect();
-          document.querySelectorAll('.card h1, .card .sub, .card .chk div, .card .req, .card .cta').forEach(t => { const r = t.getBoundingClientRect();
-            const ix = Math.min(br.right, r.right) - Math.max(br.left, r.left), iy = Math.min(br.bottom, r.bottom) - Math.max(br.top, r.top);
-            if (ix > 4 && iy > 4) bad.push('Stern verdeckt ' + t.className); }); }
+        const cs = getComputedStyle(ct), inner = cr.right - parseFloat(cs.paddingRight);
+        ct.querySelectorAll('*').forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.right > inner + 1) bad.push('ragt raus: ' + (el.className || el.tagName)); });
+        ct.querySelectorAll('.tile, .list li').forEach(el => { if (el.scrollHeight > el.clientHeight + 1) bad.push('Kachel läuft über'); });
+        const kids = [...ct.children].map(e => e.getBoundingClientRect());
+        if (kids.length && Math.max(...kids.map(k => k.bottom)) > cr.bottom + 1) bad.push('Inhalt höher als Block');
         return { bad, text: document.body.innerText };
       }, { W: f.w, H: f.h, sT: f.safeTop, sB: f.safeBottom });
-      /* Anonymität: kein Firmenhinweis im sichtbaren Text */
       for (const rx of VERBOTEN) if (rx.test(res.text)) res.bad.push('Firmenhinweis im Text: ' + rx);
       if (res.bad.length) throw new Error(`${name}-${fk}: ${res.bad.join(' | ')}`);
       const file = path.join(DIR, `fk-${name}-${fk}-${f.label}.png`);
