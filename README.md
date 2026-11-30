@@ -237,14 +237,16 @@ node creatives/build.cjs
 
 | Datei | Format | Größe |
 |-------|--------|-------|
-| `fk-vollbild-post-4x5.png` / `fk-jobkarte-post-4x5.png` | Post (Feed) 4:5 | 1080 × 1350 |
-| `fk-vollbild-story-9x16.png` / `fk-jobkarte-story-9x16.png` | Story/Reels 9:16 | 1080 × 1920 |
-| `fk-vollbild-quer-1-91.png` / `fk-jobkarte-quer-1-91.png` | Querformat 1,91:1 | 2400 × 1256 |
+| `fk-pop-post-4x5.png` / `fk-dreissig-post-4x5.png` | Post (Feed) 4:5 | 1080 × 1350 |
+| `fk-pop-story-9x16.png` / `fk-dreissig-story-9x16.png` | Story/Reels 9:16 | 1080 × 1920 |
+| `fk-pop-quer-1-91.png` / `fk-dreissig-quer-1-91.png` | Querformat 1,91:1 | 2400 × 1256 |
 
-- **vollbild:** Mitarbeiter-Foto vollflächig (Kopf frei), „Langdreh-Profi?
-  Wir haben den Job.", Stelle, Benefits als Glas-Kacheln, blauer Button
-- **jobkarte:** „Neuer Treffer"-Karte wie auf der Kompass-Website: Stelle,
-  Benefit-Liste, Voraussetzung, blauer Button
+- **pop:** leuchtendes Akzentblau, riesiges „LANGDREHER GESUCHT!",
+  freigestellter Mitarbeiter davor, Benefits als Pills, weißer Button
+- **dreissig:** Nachtblau, gigantische blaue „30" hinter dem freigestellten
+  Mitarbeiter, „TAGE URLAUB.", weitere Benefits als Chips, blauer Button
+- Personen freigestellt mit rembg (`bilder/freigestellt/`, aus den
+  anonymisierten Fotos)
 - CI von der-fachkraefte-kompass.com: Nachtblau `#0F1B2D`, Akzent `#2B59C3`,
   Hellblau `#7FA2F0`/`#9DB8F5`, Schrift Plus Jakarta Sans
   (`creatives/fonts/`), Orbit-Linien aus dem Website-Hero
