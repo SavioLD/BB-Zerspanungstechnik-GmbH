@@ -362,6 +362,8 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:var(--on-dark)}
   .footer__legal{flex-direction:column;gap:8px}
 }
 @media(max-width:374px){.fstep h3{font-size:18px}.choice{font-size:14.5px}}
+/* Eyebrow am Handy zweizeilig mit sauberem Umbruch statt "Königsbach-/Stein" */
+@media(max-width:480px){.hero__eyebrow{flex-wrap:wrap;row-gap:2px}.eyebrow__sep{display:none}.eyebrow__loc{flex-basis:100%;padding-left:17px}}
 @media(hover:none){.btn--primary:hover,.btn--white:hover{transform:none}}
 </style>
 </head>
@@ -394,11 +396,11 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:var(--on-dark)}
     <div class="hero__inner">
       <div class="hero__panel">
         <div class="hero__logo"><img src="bilder/bbz-logo.jpg" width="162" height="95" alt="BBZ – BB Zerspanungstechnik GmbH" /></div>
-        <span class="hero__eyebrow"><span class="dot"></span>Wir stellen ein · Königsbach-Stein</span>
+        <span class="hero__eyebrow"><span class="dot"></span><span>Langdreh-Profi gesucht<span class="eyebrow__sep"> ·</span></span><span class="eyebrow__loc">Königsbach-Stein</span></span>
         <h1>Zerspanungs&shy;mechaniker <span class="hero__h1sub">Automaten&shy;drehtechnik (m/w/d)</span></h1>
-        <p class="hero__sub">Programmieren, einrichten, bedienen – an modernen Langdrehautomaten von Citizen und Star. Mit 30&nbsp;Tagen Urlaub, Urlaubs- und Weihnachtsgeld.</p>
+        <p class="hero__sub">Citizen und Star sind dein Revier? Dann programmierst, richtest ein und bedienst du bei uns Langdreher der neuesten Generation. Mit 30&nbsp;Tagen Urlaub, Urlaubs- und Weihnachtsgeld.</p>
         <div class="hero__cta">
-          <a class="btn btn--white" href="#bewerbung">Jetzt bewerben
+          <a class="btn btn--white" href="#bewerbung">Jetzt in 60&nbsp;Sek. bewerben
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
           <a class="btn btn--ghost" href="#stelle">Stelle ansehen</a>
@@ -478,7 +480,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:var(--on-dark)}
 <section id="benefits">
   <div class="shell">
     <span class="kicker">Warum BBZ</span>
-    <h2 class="sec-title">Präzision mit moderner Technik.</h2>
+    <h2 class="sec-title">Hier arbeitest du mit Technik der neuesten Generation.</h2>
     <p class="sec-lead">BBZ fertigt hochpräzise Dreh- und Frästeile mit einem CNC-Maschinenpark der neuesten Generation. Das erwartet dich in der Fertigung:</p>
     <div class="benefit-grid">
       <div class="benefit"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2M12 22v-2M14 12h8M2 12h2M17 20.66l-1-1.73M11 10.27 7 3.34M20.66 17l-1.73-1M3.34 7l1.73 1M20.66 7l-1.73 1M3.34 17l1.73-1M17 3.34l-1 1.73M11 13.73l-4 6.93"/></svg></div><b>Citizen &amp; Star</b><p>CNC-Langdreh- und Kurzdrehautomaten – Drehmaschinen von Citizen und Star.</p></div>
@@ -502,7 +504,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:var(--on-dark)}
 <section class="process" id="ablauf">
   <div class="shell">
     <span class="kicker">So läuft's ab</span>
-    <h2 class="sec-title">In drei Schritten zu BBZ.</h2>
+    <h2 class="sec-title">In drei Schritten zum neuen Job.</h2>
     <div class="steps">
       <div class="step"><b>Kurz bewerben</b><p>Vier kurze Fragen beantworten, Kontaktdaten hinterlassen – fertig. Kein Lebenslauf, kein Anschreiben.</p></div>
       <div class="step"><b>Wir melden uns persönlich</b><p>Wir melden uns bei dir und klären erste Fragen.</p></div>
@@ -517,9 +519,9 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:var(--on-dark)}
     <div class="midcta__in">
       <div>
         <h2>Du kennst Langdreher in- und auswendig?</h2>
-        <p>Dann sollten wir uns kennenlernen – bewirb dich in unter 60 Sekunden.</p>
+        <p>Dann wird's Zeit für BBZ. Bewerbung in unter 60 Sekunden – ohne Lebenslauf.</p>
       </div>
-      <a class="btn btn--white" href="#bewerbung">Jetzt bewerben
+      <a class="btn btn--white" href="#bewerbung">Jetzt in 60&nbsp;Sek. bewerben
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
@@ -531,10 +533,10 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:var(--on-dark)}
   <div class="shell">
     <div class="apply__head">
       <span class="kicker">Bewerbung</span>
-      <h2 class="sec-title">Jetzt in unter 60 Sekunden bewerben</h2>
+      <h2 class="sec-title">Kein Lebenslauf. Kein Anschreiben. Nur 60&nbsp;Sekunden.</h2>
       <div class="apply__reassure">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kein Anschreiben</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kein Lebenslauf nötig</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nur 4 kurze Fragen</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bequem am Handy</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wir melden uns persönlich</span>
       </div>
     </div>
